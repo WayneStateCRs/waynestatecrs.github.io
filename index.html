@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Republicans at Wayne State University</title>
+<meta name="description" content="Official website of the College Republicans chapter at Wayne State University: mission, meetings, events and contact.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     EDIT ME: colors. Change these to match your chapter's style.
+     ============================================================ */
+  :root {
+    /* Matched to the chapter logo: Wayne State green + gold.
+       (Names kept from the first draft: "navy" = green, "red" = gold.) */
+    --navy: #0a3d35;
+    --navy-2: #005a4e;
+    --red: #fbc204;
+    --red-dark: #e0ad00;
+    --gold-text: #8a6a00;
+    --cream: #faf7f2;
+    --white: #ffffff;
+    --ink: #1a1d24;
+    --muted: #5b6270;
+    --line: #e3ddd2;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: "Libre Baskerville", Georgia, serif; line-height: 1.2; margin: 0 0 .5em; }
+  a { color: var(--navy-2); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--navy); color: var(--white);
+    border-bottom: 4px solid var(--red);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font-weight: 700; }
+  .brand-logo { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; }
+  .hero-logo {
+    display: block; width: 170px; height: 170px; margin: 0 auto 22px;
+    border-radius: 50%; box-shadow: 0 0 0 4px var(--red), 0 10px 30px rgba(0,0,0,.35);
+  }
+  .nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  .nav ul a { color: #dfe5f0; text-decoration: none; font-weight: 500; font-size: .95rem; }
+  .nav ul a:hover { color: var(--white); }
+  .menu-btn { display: none; background: none; border: 0; color: var(--white); font-size: 1.6rem; cursor: pointer; }
+
+  /* Hero */
+  .hero {
+    background:
+      linear-gradient(135deg, rgba(10,61,53,.97), rgba(0,90,78,.92)),
+      repeating-linear-gradient(0deg, var(--red) 0 14px, var(--white) 14px 28px);
+    color: var(--white);
+    padding: 96px 0 88px;
+    text-align: center;
+  }
+  .hero .eyebrow { letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; color: #f7d55e; font-weight: 600; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin-top: 10px; }
+  .hero p { max-width: 640px; margin: 0 auto 28px; color: #d6deeb; font-size: 1.1rem; }
+  .btn {
+    display: inline-block; padding: 12px 24px; border-radius: 999px;
+    font-weight: 600; text-decoration: none; transition: background .15s;
+  }
+  .btn-red { background: var(--red); color: var(--navy); }
+  .btn-red:hover { background: var(--red-dark); }
+  .btn-ghost { border: 2px solid rgba(255,255,255,.6); color: var(--white); margin-left: 10px; }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  section.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-title { text-align: center; margin-bottom: 40px; }
+  .section-title h2 { font-size: 2rem; color: var(--navy); }
+  .section-title .bar { width: 60px; height: 4px; background: var(--red); margin: 12px auto 0; border-radius: 2px; }
+
+  .grid { display: grid; gap: 24px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .card {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 28px;
+  }
+  section.alt .card { background: var(--cream); }
+  .card h3 { color: var(--navy); font-size: 1.15rem; }
+  .card .icon { font-size: 1.8rem; margin-bottom: 10px; }
+
+  /* Mission */
+  .mission { max-width: 780px; margin: 0 auto; text-align: center; }
+  .mission blockquote {
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 1.35rem; color: var(--navy); margin: 0 0 32px;
+    padding: 0 20px; border-left: 0;
+  }
+
+  /* Meetings */
+  .meeting-detail { display: flex; gap: 14px; margin-bottom: 14px; }
+  .meeting-detail strong { display: block; color: var(--navy); }
+  .meeting-detail .ic { font-size: 1.3rem; width: 28px; flex-shrink: 0; }
+
+  /* Events */
+  .event { display: flex; gap: 20px; align-items: flex-start; }
+  .date-badge {
+    flex-shrink: 0; width: 72px; text-align: center;
+    background: var(--navy); color: var(--white); border-radius: 8px; overflow: hidden;
+  }
+  .date-badge .m { background: var(--red); color: var(--navy); font-size: .75rem; font-weight: 700; letter-spacing: .1em; padding: 4px 0; }
+  .date-badge .d { font-size: 1.8rem; font-weight: 700; padding: 6px 0; font-family: "Libre Baskerville", serif; }
+  .event .meta { color: var(--muted); font-size: .9rem; margin-bottom: 6px; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--gold-text); margin-bottom: 4px; }
+  .empty { text-align: center; color: var(--muted); }
+
+  /* Officers */
+  .officer { text-align: center; }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 12px;
+    background: var(--navy); color: var(--white);
+    display: grid; place-items: center; font-weight: 700; font-size: 1.4rem;
+  }
+  .officer .role { color: var(--red); font-weight: 600; font-size: .9rem; }
+
+  /* Contact */
+  form label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; color: var(--navy); }
+  form input, form textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+    font: inherit; margin-bottom: 14px; background: var(--white);
+  }
+  form textarea { min-height: 120px; resize: vertical; }
+  form button { border: 0; cursor: pointer; font: inherit; }
+  .socials { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .socials a {
+    padding: 8px 16px; border-radius: 999px; background: var(--navy); color: var(--white);
+    text-decoration: none; font-size: .9rem; font-weight: 500;
+  }
+  .socials a:hover { background: var(--red); color: var(--navy); }
+
+  /* Calendar */
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .cal-head h3 { margin: 0; }
+  .cal-head button {
+    background: var(--navy); color: var(--white); border: 0; width: 38px; height: 38px;
+    border-radius: 50%; font-size: 1.3rem; cursor: pointer;
+  }
+  .cal-head button:hover { background: var(--red); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .cal-dow { text-align: center; font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; padding: 4px 0; }
+  .cal-day { min-height: 88px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-size: .85rem; background: var(--cream); overflow: hidden; }
+  .cal-day.blank { background: transparent; border-color: transparent; }
+  .cal-day.today { border: 2px solid var(--red); }
+  .cal-day .n { font-weight: 600; color: var(--navy); }
+  .cal-ev {
+    display: block; background: var(--navy); color: var(--white); font-size: .72rem;
+    border-radius: 4px; padding: 2px 5px; margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cal-list { margin-top: 20px; }
+  .cal-list h4 { margin: 0 0 6px; color: var(--navy); }
+  .cal-item { display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .cal-item .when { flex-shrink: 0; width: 64px; font-weight: 700; color: var(--gold-text); }
+  .cal-item .what strong { color: var(--navy); }
+  .cal-item .what div { color: var(--muted); font-size: .9rem; }
+  .gcal iframe { width: 100%; height: 640px; border: 0; border-radius: var(--radius); background: var(--white); }
+  @media (max-width: 820px) {
+    .cal-day { min-height: 48px; padding: 3px; }
+    .cal-ev { display: inline-block; width: 8px; height: 8px; padding: 0; border-radius: 50%; font-size: 0; margin-right: 2px; background: var(--red); }
+  }
+
+  footer { background: var(--navy); color: #c3d6d1; text-align: center; padding: 28px 0; font-size: .85rem; }
+  footer .disclaimer { max-width: 700px; margin: 8px auto 0; font-size: .78rem; color: #94b1aa; }
+
+  /* Mobile */
+  @media (max-width: 820px) {
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .menu-btn { display: block; }
+    .nav ul {
+      display: none; position: absolute; top: 68px; left: 0; right: 0;
+      flex-direction: column; gap: 0; background: var(--navy); padding: 8px 0;
+    }
+    .nav ul.open { display: flex; }
+    .nav ul a { display: block; padding: 12px 20px; }
+    .btn-ghost { margin: 12px 0 0; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     Everything in [square brackets] is a placeholder. Replace it.
+     ============================================================ -->
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="logo.png" alt="" class="brand-logo"> College Republicans at Wayne State University</a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <ul id="menu" onclick="this.classList.remove('open')">
+      <li><a href="#about">About</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#meetings">Meetings</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#calendar">Calendar</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="[MEMBERSHIP-FORM-LINK]" class="membership-link" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700;background:var(--red);padding:6px 14px;border-radius:999px">Join</a></li>
+      <li><a href="[DONATE-LINK]" class="donate-link" target="_blank" rel="noopener" style="color:var(--navy);background:#fff;padding:6px 14px;border-radius:999px">Donate</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <img src="logo.png" alt="Wayne State College Republicans logo" class="hero-logo">
+    <div class="eyebrow">Est. 2020 ·Wayne State University</div>
+    <h1>College Republicans<br>at Wayne State University</h1>
+    <p>Bringing conservative students together on campus through debate, service, speakers, and getting involved in the political process.</p>
+    <a href="[MEMBERSHIP-FORM-LINK]" class="btn btn-red membership-link" target="_blank" rel="noopener">Become a Member</a>
+    <a href="[DONATE-LINK]" class="btn btn-ghost donate-link" target="_blank" rel="noopener">Donate</a>
+    <a href="#meetings" class="btn btn-ghost">Next Meeting</a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-title"><h2>Who We Are</h2><div class="bar"></div></div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icon">🗳️</div>
+        <h3>Get Involved</h3>
+        <p>We register voters, volunteer for campaigns, and give students hands-on experience in local, state, and national politics.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎤</div>
+        <h3>Hear the Debate</h3>
+        <p>We host speakers, panels, and debates so students can hear from leaders and engage with ideas across the spectrum.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Build Community</h3>
+        <p>From service projects to socials, we're a place for students who share our values to make friends and lasting connections.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" class="alt">
+  <div class="wrap">
+    <div class="section-title"><h2>Our Mission</h2><div class="bar"></div></div>
+    <div class="mission">
+      <blockquote>
+        College Republicans of Wayne State exists to preserve a home and way of life for Michiganders.
+      </blockquote>
+      <div class="grid grid-2" style="text-align:left">
+        <div class="card"><h3>Immigration &amp; Jobs</h3><p style="margin:0">We oppose all forms of Third World immigration. All job opportunities, from tech to automotive, belong to Michiganders first, and American culture must be preserved in Michigan.</p></div>
+        <div class="card"><h3>Land &amp; Lobbies</h3><p style="margin:0">We oppose Michigan land ownership by foreigners and interference from foreign and out-of-state lobbies.</p></div>
+        <div class="card"><h3>Life &amp; Family</h3><p style="margin:0">We oppose all forms of abortion, and we support traditional American family values.</p></div>
+        <div class="card"><h3>Public Lands</h3><p style="margin:0">We support the continuation of public lands in Michigan for the benefit of our posterity.</p></div>
+        <div class="card" style="grid-column:1/-1"><h3>Housing</h3><p style="margin:0">We support policies that make housing more affordable for young Michigan families. We refuse to force them to compete with foreign interests.</p></div>
+      </div>
+      <p style="font-size:1.1rem;color:var(--navy);font-weight:600;margin:36px 0 20px">
+        We must build a future where Michigan is red, our streets are safe, and Michigan families can live, work, and raise their kids in peace. The College Republicans of Wayne State are building that future.
+      </p>
+      <p style="margin:0 0 16px">Join our club for more information.</p>
+      <a href="[MEMBERSHIP-FORM-LINK]" class="btn btn-red membership-link" target="_blank" rel="noopener">Join the Chapter</a>
+    </div>
+  </div>
+</section>
+
+<!-- MEETINGS -->
+<section id="meetings">
+  <div class="wrap">
+    <div class="section-title"><h2>Meeting Times</h2><div class="bar"></div></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>General Meetings</h3>
+        <div class="meeting-detail"><span class="ic">📅</span><div><strong>When</strong>Every Monday</div></div>
+        <div class="meeting-detail"><span class="ic">🕖</span><div><strong>Time</strong>4:30 PM</div></div>
+        <div class="meeting-detail"><span class="ic">📍</span><div><strong>Where</strong>Posted in our <a href="[WHATSAPP-INVITE-LINK]" class="whatsapp-link" target="_blank" rel="noopener">WhatsApp group</a></div></div>
+        <p style="color:var(--muted);margin:0">All students are welcome. No experience or membership required. Just show up!</p>
+      </div>
+      <div class="card">
+        <h3>Executive Board</h3>
+        <div class="meeting-detail"><span class="ic">📅</span><div><strong>When</strong>First of every month</div></div>
+        <div class="meeting-detail"><span class="ic">🕖</span><div><strong>Time</strong>6:00 PM</div></div>
+        <div class="meeting-detail"><span class="ic">📍</span><div><strong>Where</strong>TBD</div></div>
+        <p style="color:var(--muted);margin:0">Interested in a leadership role? Reach out and we'll get you plugged in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS (generated from the EVENTS list in the script at the bottom) -->
+<section id="events" class="alt">
+  <div class="wrap">
+    <div class="section-title"><h2>Upcoming Events</h2><div class="bar"></div></div>
+    <div class="grid grid-2" id="event-list"></div>
+  </div>
+</section>
+
+<!-- CALENDAR (built from the same EVENTS list, or a Google Calendar if you set one) -->
+<section id="calendar">
+  <div class="wrap">
+    <div class="section-title"><h2>Chapter Calendar</h2><div class="bar"></div></div>
+    <div class="card" id="cal">
+      <div class="cal-head">
+        <button id="cal-prev" aria-label="Previous month">‹</button>
+        <h3 id="cal-title"></h3>
+        <button id="cal-next" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-list" id="cal-list"></div>
+    </div>
+    <div class="gcal" id="gcal"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="alt" data-hide-if-unset>
+  <div class="wrap" style="max-width:720px;text-align:center">
+    <div class="section-title" style="margin-bottom:20px"><h2>Our Newsletter</h2><div class="bar"></div></div>
+    <p style="font-size:1.1rem;margin:0 0 8px">Get event announcements, meeting reminders, and chapter news delivered straight to your inbox.</p>
+    <p style="color:var(--muted);margin:0 0 24px">Free. No spam. Unsubscribe anytime.</p>
+    <a href="[NEWSLETTER-SIGNUP-LINK]" class="btn btn-red newsletter-link" target="_blank" rel="noopener">Subscribe to the Newsletter</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-title"><h2>Contact &amp; Join</h2><div class="bar"></div></div>
+    <div class="grid grid-2">
+      <div>
+        <h3 style="color:var(--navy)">Get in touch</h3>
+        <div class="card" style="margin-bottom:20px;border-left:4px solid var(--red)">
+          <h3>Become a Member</h3>
+          <p style="margin-top:0">Fill out our quick membership form to get on our email list and become an official member.</p>
+          <a href="[MEMBERSHIP-FORM-LINK]" class="btn btn-red membership-link" target="_blank" rel="noopener">Fill Out the Membership Form →</a>
+        </div>
+        <div class="card" data-hide-if-unset style="margin-bottom:20px;border-left:4px solid var(--navy)">
+          <h3>Support the Chapter</h3>
+          <p style="margin-top:0">Your gift helps us bring speakers to campus, host events, and send members to conferences.</p>
+          <a href="[DONATE-LINK]" class="btn btn-red donate-link" target="_blank" rel="noopener" style="background:var(--navy);color:#fff">Donate →</a>
+        </div>
+        <p>Want to co-host an event or invite a speaker? Message us on any of our socials and an officer will get back to you.</p>
+        <div class="socials">
+          <!-- EDIT ME: replace "yourhandle" with each account's username -->
+          <a href="https://x.com/WayneStateCRs" target="_blank" rel="noopener">X</a>
+          <a href="https://www.tiktok.com/@wsu.college.republicans" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.instagram.com/wsu_college_republicans" target="_blank" rel="noopener">Instagram</a>
+          <!-- EDIT ME: paste your WhatsApp group or community invite link
+               (WhatsApp > group info > "Invite via link") -->
+          <a href="[WHATSAPP-INVITE-LINK]" class="whatsapp-link" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <form class="card" onsubmit="return sendMessage(event)">
+        <label for="name">Name</label>
+        <input id="name" required>
+        <label for="email">Email</label>
+        <input id="email" type="email" required>
+        <label for="msg">Message</label>
+        <textarea id="msg" required></textarea>
+        <button class="btn btn-red" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © <span id="yr"></span> College Republicans at Wayne State University
+    <div class="disclaimer">Registered student organization at Wayne State University. Views expressed are those of the organization and not of the university.</div>
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     EDIT ME: events. Add, remove, or change entries here.
+     Dates are YYYY-MM-DD. Every event shows up on the calendar.
+     Past events drop off the "Upcoming Events" list automatically
+     but stay on the calendar.
+     ============================================================ */
+  const EVENTS = [
+    { date: "2026-12-09", title: "Conversation with a Republican", type: "Discussion",
+      time: "12:00 PM", place: "Student Center",
+      desc: "Stop by with your questions and have an open, respectful conversation. All students welcome, whatever your politics." },
+    { date: "2026-12-10", title: "Straw Poll 2028 Winner Reveal", type: "Reveal",
+      time: "Time TBA", place: "State Hall",
+      desc: "Who did Wayne State pick for 2028? Join us as we announce the results of our straw poll." }
+  ];
+
+  /* EDIT ME: paste your membership form link (e.g. a Google Form) here.
+     Every "Join" / "Become a Member" button on the page uses it. */
+  const MEMBERSHIP_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScMbBocneUXA8O1WalrpcaYUKV9glm6fku1C61-hEN0K8SxWA/viewform";
+  if (!MEMBERSHIP_FORM_URL.startsWith("[")) {
+    document.querySelectorAll(".membership-link").forEach(a => a.href = MEMBERSHIP_FORM_URL);
+  }
+
+  /* EDIT ME: paste your donation page link here (e.g. a WinRed, PayPal,
+     or university giving page). Every "Donate" button on the page uses it. */
+  const DONATE_URL = "[DONATE-LINK]";
+  if (!DONATE_URL.startsWith("[")) {
+    document.querySelectorAll(".donate-link").forEach(a => a.href = DONATE_URL);
+  }
+
+  /* EDIT ME: paste your WhatsApp group invite link here
+     (WhatsApp > group info > "Invite via link"). Every WhatsApp link uses it. */
+  const WHATSAPP_URL = "[WHATSAPP-INVITE-LINK]";
+  if (!WHATSAPP_URL.startsWith("[")) {
+    document.querySelectorAll(".whatsapp-link").forEach(a => a.href = WHATSAPP_URL);
+  }
+
+  /* EDIT ME: paste your newsletter sign-up link here (e.g. a Substack,
+     Mailchimp, or Google Form link). */
+  const NEWSLETTER_URL = "[NEWSLETTER-SIGNUP-LINK]";
+  if (!NEWSLETTER_URL.startsWith("[")) {
+    document.querySelectorAll(".newsletter-link").forEach(a => a.href = NEWSLETTER_URL);
+  }
+
+  /* EDIT ME: where the contact form sends messages. */
+  const CONTACT_EMAIL = "[chapter-email@university.edu]";
+
+  // Hide anything whose link hasn't been filled in yet, so the live site
+  // never shows a broken button. Fill in a link above and it reappears.
+  document.querySelectorAll('a[href^="["]').forEach(a => {
+    if (a.closest(".meeting-detail")) { a.replaceWith(document.createTextNode(a.textContent)); return; }
+    (a.closest("[data-hide-if-unset]") || a.closest("li") || a).style.display = "none";
+  });
+  if (CONTACT_EMAIL.startsWith("[")) {
+    const form = document.querySelector("#contact form");
+    form.style.display = "none";
+    form.parentElement.style.gridTemplateColumns = "1fr";
+    form.parentElement.style.maxWidth = "640px";
+    form.parentElement.style.margin = "0 auto";
+  }
+
+  // ---- no need to edit below this line ----
+  const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const today = new Date(); today.setHours(0,0,0,0);
+  const list = document.getElementById("event-list");
+  const upcoming = EVENTS
+    .map(e => ({ ...e, d: new Date(e.date + "T00:00:00") }))
+    .filter(e => e.d >= today)
+    .sort((a, b) => a.d - b.d);
+
+  if (!upcoming.length) {
+    list.outerHTML = '<p class="empty">No upcoming events right now. Check back soon or follow us on social media!</p>';
+  } else {
+    upcoming.forEach(e => {
+      const el = document.createElement("div");
+      el.className = "card event";
+      el.innerHTML = `
+        <div class="date-badge"><div class="m">${MONTHS[e.d.getMonth()]}</div><div class="d">${e.d.getDate()}</div></div>
+        <div>
+          <div class="tag"></div><h3></h3>
+          <div class="meta"></div><p style="margin:0"></p>
+        </div>`;
+      el.querySelector(".tag").textContent = e.type;
+      el.querySelector("h3").textContent = e.title;
+      el.querySelector(".meta").textContent = `${e.time} · ${e.place}`;
+      el.querySelector("p").textContent = e.desc;
+      list.appendChild(el);
+    });
+  }
+
+  /* OPTIONAL: to use a Google Calendar instead of the built-in one,
+     paste its Calendar ID here (Google Calendar > Settings > your calendar >
+     "Integrate calendar" > Calendar ID) and make the calendar public. */
+  const GOOGLE_CALENDAR_ID = "[GOOGLE-CALENDAR-ID]";
+
+  if (!GOOGLE_CALENDAR_ID.startsWith("[")) {
+    document.getElementById("cal").style.display = "none";
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://calendar.google.com/calendar/embed?src=" +
+      encodeURIComponent(GOOGLE_CALENDAR_ID) + "&ctz=" + encodeURIComponent(tz) + "&showTitle=0";
+    iframe.title = "Chapter calendar";
+    document.getElementById("gcal").appendChild(iframe);
+  } else {
+    const FULL_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const allEvents = EVENTS
+      .map(e => ({ ...e, d: new Date(e.date + "T00:00:00") }))
+      .sort((a, b) => a.d - b.d);
+    let view = new Date(today.getFullYear(), today.getMonth(), 1);
+
+    function renderCal() {
+      const y = view.getFullYear(), m = view.getMonth();
+      document.getElementById("cal-title").textContent = `${FULL_MONTHS[m]} ${y}`;
+      const grid = document.getElementById("cal-grid");
+      grid.innerHTML = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+        .map(d => `<div class="cal-dow">${d}</div>`).join("");
+      const firstDow = new Date(y, m, 1).getDay();
+      const days = new Date(y, m + 1, 0).getDate();
+      for (let i = 0; i < firstDow; i++) grid.insertAdjacentHTML("beforeend", '<div class="cal-day blank"></div>');
+      const monthEvents = allEvents.filter(e => e.d.getFullYear() === y && e.d.getMonth() === m);
+      for (let day = 1; day <= days; day++) {
+        const cell = document.createElement("div");
+        cell.className = "cal-day";
+        if (y === today.getFullYear() && m === today.getMonth() && day === today.getDate()) cell.classList.add("today");
+        cell.innerHTML = `<div class="n">${day}</div>`;
+        monthEvents.filter(e => e.d.getDate() === day).forEach(e => {
+          const chip = document.createElement("span");
+          chip.className = "cal-ev";
+          chip.textContent = e.title;
+          chip.title = `${e.title} · ${e.time} · ${e.place}`;
+          cell.appendChild(chip);
+        });
+        grid.appendChild(cell);
+      }
+      const listEl = document.getElementById("cal-list");
+      listEl.innerHTML = "";
+      if (!monthEvents.length) {
+        listEl.innerHTML = '<p class="empty" style="margin:0">Nothing scheduled this month.</p>';
+        return;
+      }
+      const h = document.createElement("h4");
+      h.textContent = `In ${FULL_MONTHS[m]}`;
+      listEl.appendChild(h);
+      monthEvents.forEach(e => {
+        const row = document.createElement("div");
+        row.className = "cal-item";
+        row.innerHTML = '<div class="when"></div><div class="what"><strong></strong><div></div></div>';
+        row.querySelector(".when").textContent = `${MONTHS[m].slice(0,1) + MONTHS[m].slice(1).toLowerCase()} ${e.d.getDate()}`;
+        row.querySelector("strong").textContent = e.title;
+        row.querySelector(".what div").textContent = `${e.time} · ${e.place}`;
+        listEl.appendChild(row);
+      });
+    }
+    document.getElementById("cal-prev").onclick = () => { view.setMonth(view.getMonth() - 1); renderCal(); };
+    document.getElementById("cal-next").onclick = () => { view.setMonth(view.getMonth() + 1); renderCal(); };
+    renderCal();
+  }
+
+  function sendMessage(ev) {
+    ev.preventDefault();
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const msg = document.getElementById("msg").value;
+    const subject = encodeURIComponent("Website message from " + name);
+    const body = encodeURIComponent(msg + "\n\nFrom: " + name + " (" + email + ")");
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    return false;
+  }
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
